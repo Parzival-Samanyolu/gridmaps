@@ -1,0 +1,27 @@
+# Virtualenvs
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+
+# Outputs & runtime
+results/
+*.csv
+*.xlsx
+*.json
+*.progress
+errors.log
+
+# OS
+.DS_Store
+
+# Keep config/example files that share the ignored extensions:
+!pyproject.toml
+!examples/*.yaml
+!examples/*.yml
+!examples/*.json

@@ -1,0 +1,29 @@
+# gridmaps — full Arizona sweep
+#
+# Reproduces the original Arizona run: every curated business category across
+# every Arizona city. This is a LARGE job (~130 terms x ~88 cities = ~11k
+# searches); expect it to run for many hours and to resume cleanly if interrupted.
+#
+# Run it with:   gridmaps run examples/arizona_full.yaml
+
+name: arizona-full
+
+# ~130 curated (term, category, subcategory) triples across 21 categories.
+terms:
+  preset: arizona.categories
+
+# All ~88 Arizona cities, each mapped to "City, AZ".
+locations:
+  preset: arizona.all
+
+output:
+  path: results/az_businesses.csv
+  formats: [csv, xlsx]        # write both CSV and Excel
+
+scroll: 25                    # scroll steps per search (feed depth)
+
+enrich:
+  emails: false               # set true to also scrape emails/socials (much slower)
+
+# ToS acknowledgement (browser scraping is a gray area — see README "Legal").
+tos_accept: true
